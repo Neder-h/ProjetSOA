@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+security:
+  jwt:
+    secret: change-me-to-a-secure-key
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - RemoveRequestHeader=Cookie
+      routes:
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/auth/**
+        - id: student-service
+          uri: ${STUDENT_SERVICE_URL:http://localhost:3001}
+          predicates:
+            - Path=/students/**
+        - id: course-service
+          uri: ${COURSE_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/course-service/**
+        - id: grade-service
+          uri: ${GRADE_SERVICE_URL:http://localhost:8002}
+          predicates:
+            - Path=/grades/**
+        - id: billing-service
+          uri: ${BILLING_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/BillingService.svc/**
+
+services:
+  student:
+    url: http://localhost:3001
+  grade:
+    url: http://localhost:8002

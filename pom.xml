@@ -1,0 +1,20 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.university</groupId>
+    <artifactId>ProjetSOA</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+
+    <name>ProjetSOA Aggregator</name>
+    <description>Aggregator for the university microservices (auth, course, grade, gateway)</description>
+
+    <modules>
+        <module>services/auth-service</module>
+        <module>services/course-service</module>
+        <module>services/grade-service</module>
+        <module>services/api-gateway</module>
+    </modules>
+</project>

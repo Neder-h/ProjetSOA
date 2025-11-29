@@ -1,0 +1,41 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# Build artifacts
+**/target/
+**/node_modules/
+**/bin/
+**/obj/
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+
+# Environment files
+**/.env
+**/.env.local
+
+# Database files
+**/*.db
+**/*.sqlite
+
+# Logs
+**/*.log
+**/logs/
+
+# Documentation
+*.md
+!README.md
+
+# Local JDK
+jdk17/
+
+# OS files
+.DS_Store
+Thumbs.db
